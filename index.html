@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日報タスク分析</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>日報タスク分析</h1>
+            <p class="subtitle">週報ファイルをアップロードして、タスクを分析・可視化します</p>
+        </header>
+
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">ファイルをドラッグ&ドロップ</p>
+                    <p class="upload-text-secondary">または</p>
+                    <label for="fileInput" class="upload-button">ファイルを選択</label>
+                    <input type="file" id="fileInput" multiple accept=".md" style="display: none;">
+                </div>
+            </div>
+            <div class="file-list" id="fileList"></div>
+        </section>
+
+        <section class="analysis-section" id="analysisSection" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>合計作業時間</h3>
+                    <p class="stat-value" id="totalHours">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>平均1日あたり</h3>
+                    <p class="stat-value" id="avgHours">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>分析ファイル数</h3>
+                    <p class="stat-value" id="fileCount">-</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h2>作業時間の推移</h2>
+                <canvas id="timeChart"></canvas>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h2>課題・問題点</h2>
+                    <div id="issuesContent"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <h2>学び・気づき</h2>
+                    <div id="insightsContent"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
